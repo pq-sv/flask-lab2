@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Заголовки запроса{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Заголовки запроса</h1>
+<p class="text-muted">На этой странице отображаются все заголовки текущего HTTP-запроса.</p>
+
+<table class="table table-bordered table-striped table-fixed">
+    <thead>
+        <tr>
+            <th>Название заголовка</th>
+            <th>Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for name, value in headers %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ value }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

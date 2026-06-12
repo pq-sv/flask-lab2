@@ -1,0 +1,18 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.table-fixed {
+    table-layout: fixed;
+    word-break: break-word;
+}
+
+pre {
+    white-space: pre-wrap;
+}

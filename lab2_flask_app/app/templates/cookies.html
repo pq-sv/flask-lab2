@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Cookie{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Cookie</h1>
+<p class="text-muted">Страница устанавливает cookie, если его нет, и удаляет cookie, если он уже был установлен.</p>
+
+{% if cookie_was_present %}
+<div class="alert alert-warning" role="alert">
+    Cookie <strong>{{ cookie_name }}</strong> был установлен ранее со значением <strong>{{ cookie_value }}</strong>. Сейчас он удалён.
+</div>
+{% else %}
+<div class="alert alert-success" role="alert">
+    Cookie <strong>{{ cookie_name }}</strong> не был установлен. Сейчас он установлен со значением <strong>flask_lab_2</strong>.
+</div>
+{% endif %}
+
+<a class="btn btn-primary" href="{{ url_for('cookies') }}">Обновить страницу</a>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Лабораторная работа 2{% endblock %}
+
+{% block content %}
+<section class="p-4 p-md-5 mb-4 bg-light rounded-3">
+    <h1 class="display-6">Лабораторная работа 2</h1>
+    <p class="lead mb-0">Веб-приложение на Flask для отображения данных запроса и проверки номера телефона.</p>
+</section>
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Параметры URL</h2>
+                <p class="card-text">Отображение всех query-параметров, переданных в адресной строке.</p>
+                <a class="btn btn-primary" href="{{ url_for('url_params') }}?name=Святослав&group=241-371&subject=Flask">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Заголовки запроса</h2>
+                <p class="card-text">Отображение названий и значений всех заголовков текущего запроса.</p>
+                <a class="btn btn-primary" href="{{ url_for('headers') }}">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Cookie</h2>
+                <p class="card-text">Установка cookie при первом заходе и удаление при повторном заходе.</p>
+                <a class="btn btn-primary" href="{{ url_for('cookies') }}">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Параметры формы</h2>
+                <p class="card-text">Форма отправляет данные методом POST и показывает введённые значения.</p>
+                <a class="btn btn-primary" href="{{ url_for('form_params') }}">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Проверка телефона</h2>
+                <p class="card-text">Валидация номера телефона и вывод результата в формате 8-***-***-**-**.</p>
+                <a class="btn btn-primary" href="{{ url_for('phone') }}">Открыть</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

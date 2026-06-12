@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Параметры формы{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Параметры формы</h1>
+<p class="text-muted">Форма отправляет данные методом POST, после чего значения отображаются на странице.</p>
+
+<form method="post" class="card card-body mb-4">
+    <div class="mb-3">
+        <label for="username" class="form-label">Имя</label>
+        <input type="text" class="form-control" id="username" name="username" placeholder="Введите имя">
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Введите email">
+    </div>
+    <div class="mb-3">
+        <label for="comment" class="form-label">Комментарий</label>
+        <textarea class="form-control" id="comment" name="comment" rows="3" placeholder="Введите комментарий"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+
+{% if was_submitted %}
+<h2 class="h4">Отправленные значения</h2>
+{% if submitted_data %}
+<table class="table table-bordered table-striped table-fixed">
+    <thead>
+        <tr>
+            <th>Название поля</th>
+            <th>Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for key, values in submitted_data %}
+        {% for value in values %}
+        <tr>
+            <td>{{ key }}</td>
+            <td>{{ value }}</td>
+        </tr>
+        {% endfor %}
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Форма была отправлена без данных.</div>
+{% endif %}
+{% endif %}
+{% endblock %}
